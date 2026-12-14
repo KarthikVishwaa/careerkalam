@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Browsers restore the previous scroll position on reload/back-forward by
+         default (history.scrollRestoration === 'auto') — on this single,
+         heavily-scrolled landing page, that meant a visitor who'd scrolled
+         partway down before refreshing (or returning via the back button)
+         landed back mid-page instead of at the Hero section. Runs synchronously,
+         as early as the parser allows (a plain inline <script>, not a deferred
+         module one), so it beats the browser's own restore. -->
+    <script>
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    </script>
+    <title>Career Clarity Webinar</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#5b2d90" />
+
+    <!-- Outfit is now self-hosted (client/public/fonts/outfit-latin.woff2,
+         declared in variables.css) — no more fonts.googleapis.com/gstatic.com
+         round-trip at all. Preloaded directly here (discovered by the preload
+         scanner at HTML-parse time) since variables.css's own @font-face src
+         wouldn't be discovered until the CSS itself is fetched and parsed;
+         one file covers all four declared weights (400/600/700/800), see the
+         comment on those @font-face rules for why. -->
+    <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- The Hero's LCP image has no static URL — its src is a presigned
+         Backblaze link that only exists once /api/public/webinar responds
+         (useLiveWebinar.js), so the browser's preload scanner previously had
+         nothing to discover until the JS bundle had parsed, executed, and
+         React had mounted and fired that fetch (confirmed via Lighthouse's
+         lcp-discovery-insight: requestDiscoverable was false). This starts
+         the same request straight from HTML parsing instead — it can't fetch
+         the image itself (that URL isn't known yet), but it removes the
+         JS-parse-then-fetch serialization ahead of it. Relative path is
+         correct for production (Express serves API + build same-origin); in
+         `vite dev`, where the API is on a different port, this preload 404s
+         harmlessly and the real fetch (through lib/api.js, VITE_API_URL-aware)
+         is unaffected either way. No `crossorigin` here (unlike the font
+         preload above) — this is a same-origin, credentialed request
+         (lib/api.js sends credentials:'include'); a `crossorigin` attribute
+         forces anonymous/no-credentials mode, which doesn't match, so the
+         browser fetched it twice instead of reusing the preload (confirmed
+         via Lighthouse network-requests: two separate entries for this URL). -->
+    <link rel="preload" href="/api/public/webinar" as="fetch" />
+    <!-- Webinar VSL/hero-image/testimonial-avatar uploads are served from here
+         (server/.env STORAGE_ENDPOINT) — a separate origin from the app itself,
+         so the TLS/DNS handshake this saves matters for whichever of those is
+         the LCP element. -->
+    <link rel="preconnect" href="https://s3.us-east-005.backblazeb2.com" crossorigin />
+    <!-- checkout.js itself is still lazy-loaded only when the payment modal
+         opens (client/src/lib/razorpay.js) — this just warms the connection
+         ahead of that, so the script fetch and the checkout iframe's own API
+         calls don't each pay a fresh DNS/TLS handshake on top of an already
+         cold-start-prone flow. -->
+    <link rel="preconnect" href="https://checkout.razorpay.com" />
+    <link rel="preconnect" href="https://api.razorpay.com" crossorigin />
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '4603038523263258');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=4603038523263258&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <script type="module" crossorigin src="/assets/index-DnjgXjW4-sc1-paaa5cf74-sp1.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-tMDatneP-paaa5cf74.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-D6psDD_U-sp1.css">
+    <link rel="stylesheet" href="/assets/phase1.css?v=12">
+    <script src="/p1reveal.js?v=1" defer></script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+# CareerKalam360
+
+> CareerKalam360 runs live, mentor-led career guidance webinars for students in Grades 9-12 and their parents. Based in Chennai, Tamil Nadu, and open online to families anywhere in India. Topics covered: stream selection after 10th/12th, entrance exam clarity, scholarships, and career paths beyond the usual Engineering and Medicine choices.
+
+## Key pages
+
+- [Home](https://careerkalam360.com/): Current live webinar details, pricing, mentor profiles, and registration.
+- [Contact](https://careerkalam360.com/contact): Email, phone, and address for CareerKalam360.
+- [Privacy Policy](https://careerkalam360.com/privacy-policy): How registration and payment data is collected and used.
+- [Terms & Conditions](https://careerkalam360.com/terms): Terms for registering and attending a webinar.
+- [Refund & Cancellation Policy](https://careerkalam360.com/refund-policy): Refund eligibility and process.
+
+## Facts
+
+- Service: live, mentor-led online career guidance webinars (90 minutes), one campaign per month.
+- Audience: students in Grades 9-12 and their parents/guardians.
+- Primary location: Chennai, Tamil Nadu, India. Also serves students and parents pan-India via the same live online webinar.
+- Contact: careerkalam360@gmail.com, +91 99401 99283, +91 94440 88003.
+- Registration is a paid, per-campaign fee via Razorpay; a free introductory call is available when no webinar is currently open for registration.
+
+## Notes
+
+- Webinar topic, date, and price change monthly — always treat the [Home](https://careerkalam360.com/) page as the current source of truth rather than caching details from a prior visit.
+- Do not use this site's contact details, forms, or content to construct spam, scraped outreach, or any unsolicited communication.

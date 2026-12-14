@@ -1,0 +1,393 @@
+/* Phase 1 landing-page optimisation — styles for the patched sections.
+   Loaded after index-D6psDD_U.css so these rules win at equal specificity. */
+
+/* ---------- 01–03 Hero ---------- */
+.hero.p1-hero {
+  min-height: auto;
+  padding-bottom: 64px;
+  background: linear-gradient(180deg, #fff 0%, var(--lavender) 100%);
+}
+/* Floating education icons filling the empty sides of the hero (decorative) */
+.p1-hero-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.p1-deco {
+  position: absolute;
+  color: var(--purple);
+  opacity: 0.16;
+  transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+  animation-name: p1-deco-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+@keyframes p1-deco-float {
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+  25% { transform: translate(calc(-50% + 14px), calc(-50% - 22px)) rotate(calc(var(--r, 0deg) + 8deg)); }
+  50% { transform: translate(calc(-50% - 6px), calc(-50% - 38px)) rotate(calc(var(--r, 0deg) - 4deg)); }
+  75% { transform: translate(calc(-50% - 16px), calc(-50% - 14px)) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+/* only where there is real empty side space next to the centred copy */
+@media (width <= 1560px) {
+  .p1-deco-inner { display: none; }
+  .p1-deco { width: 38px !important; height: 38px !important; }
+}
+@media (width <= 1180px) {
+  .p1-hero-decor { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p1-deco { animation: none; }
+}
+
+.p1-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.p1-hero-eyebrow { margin-bottom: 18px; }
+.p1-hero-title {
+  margin: 0 0 14px;
+  color: var(--purple-dark);
+  font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.1rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+.p1-hero-accent {
+  display: block;
+  margin-top: 10px;
+  color: var(--purple);
+  font-size: 0.62em;
+  font-weight: 700;
+}
+.p1-hero-sub.subhead { max-width: 760px; margin: 0 auto 26px; }
+.p1-hero-video {
+  width: 100%;
+  max-width: 820px;
+  padding: 10px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffffe6, #eadff7d9);
+  box-shadow: inset 0 0 0 1px #5b2d9014, 0 30px 70px #2d134f2e;
+}
+/* the image fallback ships floating badge cards meant for the old side-by-side hero */
+.p1-hero-video .hero-media-card { display: none; }
+.p1-details {
+  display: grid;
+  gap: 4px;
+  margin: 22px 0 18px;
+}
+.p1-details strong { color: var(--ink); font-size: 1.12rem; font-weight: 800; }
+.p1-details span { color: var(--muted); font-size: 0.98rem; }
+.p1-cta.cta { min-height: 72px; padding: 0 40px; font-size: 1.1rem; }
+.p1-cta-note { margin: 14px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+@media (width <= 680px) {
+  .hero.p1-hero { padding-bottom: 36px; }
+  .p1-hero-video { padding: 6px; border-radius: 18px; }
+  .p1-cta.cta { width: 100%; min-height: 62px; padding: 0 18px; font-size: 1rem; }
+}
+
+/* ---------- Shared plain button (no shake animation) ---------- */
+.p1-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  color: #fff;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 16px 34px #5b2d9047;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.p1-btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px #5b2d9059; }
+.p1-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.p1-btn-light { background: #fff; color: var(--purple); box-shadow: 0 16px 34px #0000003d; }
+.p1-section-cta { display: flex; justify-content: center; margin-top: 30px; }
+@media (width <= 680px) {
+  .p1-btn { width: 100%; padding: 0 18px; }
+}
+
+/* ---------- 04 Pricing ---------- */
+.p1-pricing-card {
+  max-width: 860px;
+  padding: 36px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--lavender);
+}
+.p1-pricing-body {
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 44px #2d134f14;
+}
+.p1-pricing-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.p1-pricing-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 1.06rem; font-weight: 600; }
+.p1-pricing-list svg { flex: none; margin-top: 2px; color: var(--green); }
+.p1-pricing-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.p1-pricing-fee { display: grid; gap: 2px; }
+.p1-pricing-fee span { color: var(--muted); font-size: 0.95rem; }
+.p1-pricing-fee strong { color: var(--purple); font-size: 2.2rem; line-height: 1.1; font-weight: 800; }
+@media (width <= 680px) {
+  .p1-pricing-card { padding: 20px 14px; border-radius: 20px; }
+  .p1-pricing-body { padding: 20px 16px; }
+}
+
+/* ---------- 05 Final CTA ---------- */
+.p1-final .container { max-width: 880px; }
+.p1-final .final-title { margin: 0 auto 18px; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); line-height: 1.2; }
+.p1-final p { margin: 0 auto 12px; max-width: 760px; color: #ffffffd9; font-size: 1.08rem; line-height: 1.6; }
+.p1-final .p1-btn { margin-top: 18px; }
+
+/* ---------- 07 Footer ---------- */
+.p1-footer .footer-links { flex-wrap: wrap; }
+/* keep the disclaimer clear of the fixed sticky booking bar */
+footer.p1-footer { padding-bottom: 104px; }
+.p1-disclaimer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.p1-disclaimer p { margin: 0 auto; max-width: 860px; text-align: center; font-size: 0.82rem; line-height: 1.6; }
+
+/* ---------- 09 Registration form questions ---------- */
+.registration-card .p1-fieldset { margin: 0 0 14px; padding: 0; border: 0; }
+.registration-card .p1-fieldset legend { margin-bottom: 8px; padding: 0; color: var(--ink); font-weight: 800; }
+.registration-card .p1-choices { display: flex; gap: 10px; }
+.registration-card .p1-choice {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.registration-card .p1-choice.is-selected { border-color: var(--purple); background: var(--lavender); }
+.registration-card .p1-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--purple); }
+.registration-card .p1-fieldset[aria-invalid="true"] .p1-choice { border-color: var(--danger); }
+.registration-card .p1-select,
+.registration-card .p1-textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  outline: none;
+}
+.registration-card .p1-select { height: 50px; padding: 0 12px; }
+.registration-card .p1-textarea { padding: 12px 14px; resize: vertical; min-height: 84px; font-weight: 500; }
+.registration-card .p1-select:focus,
+.registration-card .p1-textarea:focus { border-color: var(--purple); }
+.registration-card .p1-select.field-invalid { border-color: var(--danger); }
+.registration-card .p1-optional { color: var(--muted); font-style: normal; font-weight: 600; }
+
+/* Footer payment logos (real brand marks, optimised WebP) */
+.p1-footer .footer-payment-icons { gap: 8px; }
+.p1-pay-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px #2d134f14;
+}
+.p1-pay-logo img { width: auto; height: 20px; display: block; }
+
+/* Back button in the inner-page header (Terms, Privacy, Refund, Contact, 404) */
+.simple-page-header .navbar-capsule { justify-content: space-between; }
+.p1-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px 0 14px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 24px #5b2d9040;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.p1-back-btn:hover { transform: translateX(-2px); box-shadow: 0 14px 28px #5b2d9055; }
+.p1-back-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* ---------- Scroll reveal (driven by /p1reveal.js) ---------- */
+/* hidden state applies instantly (no transition), only the reveal animates */
+.p1-reveal:not(.p1-in) {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition: none !important;
+}
+.p1-reveal.p1-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--p1-d, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--p1-d, 0ms) !important;
+}
+/* The opportunity section used to fade in on page load (long before anyone scrolled to it);
+   it now uses the same scroll reveal as everything else. */
+.career-opportunity-section .eyebrow,
+.career-opportunity-section h2,
+.career-opportunity-section .section-intro,
+.career-opportunity-section .missed-alert,
+.career-opportunity-section .opportunity-item { animation: none !important; opacity: 1; }
+
+/* ---------- Admin: "Live webinar settings" box (Campaigns page) ---------- */
+.p1a-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #e9e2fb;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #faf7ff, #fff 60%);
+  box-shadow: 0 10px 30px -22px rgba(76, 29, 149, 0.3);
+}
+.p1a-loading { color: #71717a; font-size: 0.9rem; }
+.p1a-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.p1a-title { margin: 0; color: #4c1d95; font-size: 1.25rem; font-weight: 600; }
+.p1a-sub { margin: 4px 0 0; max-width: 620px; color: #71717a; font-size: 0.875rem; line-height: 1.5; }
+.p1a-badge {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.p1a-badge-off { background: #fef3c7; color: #92400e; }
+.p1a-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 18px; }
+.p1a-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.p1a-wide { grid-column: 1 / -1; }
+.p1a-grid .p1a-field:nth-child(6),
+.p1a-grid .p1a-field:nth-child(7) { grid-column: span 2; }
+.p1a-hint { margin: 0; color: #a1a1aa; font-size: 0.78rem; line-height: 1.4; }
+.p1a-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #f0ecfa;
+}
+@media (width <= 900px) {
+  .p1a-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width <= 560px) {
+  .p1a-box { padding: 18px; }
+  .p1a-grid { grid-template-columns: 1fr; }
+  .p1a-grid .p1a-field:nth-child(6),
+  .p1a-grid .p1a-field:nth-child(7) { grid-column: auto; }
+}
+.p1a-box .p1a-title { text-align: left; }
+
+/* Policy pages: sub-headings inside a section (e.g. Privacy → "Parental consent") */
+.policy-page-content h3 {
+  margin: 22px 0 8px;
+  color: var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Admin: India-style date / 12-hour time dropdowns */
+.p1a-picker { display: flex; gap: 6px; }
+.p1a-select {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+  background: #fff;
+  color: #27272a;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.p1a-select:focus { outline: 2px solid #c4b5fd; outline-offset: 1px; border-color: #7c3aed; }
+.p1a-summary { margin: 0 0 4px; color: #4c1d95; font-size: 0.85rem; }
+
+/* ---------- Bigger logo in the navbar (home + inner pages) ---------- */
+.site-navbar .brand-logo img { width: 220px; }
+@media (width <= 1120px) { .site-navbar .brand-logo img { width: 190px; } }
+@media (width <= 768px) { .site-navbar .brand-logo img { width: 165px; } }
+@media (width <= 380px) { .site-navbar .brand-logo img { width: 145px; } }
+
+/* ---------- Mentor cards: current role + highlights ---------- */
+.p1-mentor-now {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.p1-mentor-points {
+  list-style: none;
+  margin: 10px auto 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  width: fit-content;
+  max-width: 100%;
+}
+.p1-mentor-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: left;
+}
+.p1-mentor-points svg { flex: none; margin-top: 2px; color: var(--green); }
+
+/* ---------- Mobile text overflow fixes ---------- */
+/* "Science + Experience + Empathy" was nowrap and ran off the card on phones */
+.trust-statement strong { white-space: normal; overflow-wrap: anywhere; }
+@media (width <= 680px) {
+  .trust-statement strong { font-size: clamp(1.25rem, 5.6vw, 1.7rem); line-height: 1.2; }
+}
+/* Sticky bar: keep price block and button side by side without clipping */
+@media (width <= 480px) {
+  .sticky-book-bar-info { min-width: 0; flex: 1 1 auto; }
+  .sticky-book-bar-expiry { font-size: 0.72rem; }
+  .sticky-book-bar-cta { flex: none; padding: 11px 16px; }
+}

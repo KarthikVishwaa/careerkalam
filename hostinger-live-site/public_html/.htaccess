@@ -1,0 +1,43 @@
+# Compression — shrinks text-based responses (HTML/CSS/JS/JSON/SVG) in transit.
+# Images are already compressed formats (WebP) and gain nothing from this, so
+# they're deliberately left off the list.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache-Control. Vite content-hashes every filename it emits (e.g.
+# index-Bxr1xJvE.js, Combain-UpSI0RPK.webp) — the hash changes whenever the
+# content does, so these can be cached for a full year with zero risk of a
+# visitor being stuck on a stale build after a deploy. The regex requires a
+# "-<6+ chars>" suffix right before the extension so it targets Vite's hashed
+# output and not the fixed-name icons below (favicon.ico, apple-touch-icon.png)
+# — those get a short, safe cache instead since their filenames never change
+# even if their content someday does.
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{6,}\.(js|css|woff2?|png|jpe?g|webp|gif|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  <FilesMatch "\.(ico|webmanifest)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# SPA fallback for Hostinger (Apache) static hosting — CLAUDE.md section 5/9.
+# Without this, a direct visit to e.g. /privacy-policy (not via client-side
+# navigation) 404s, because that path doesn't exist as a real file — only
+# index.html + React Router's client-side matching knows about it.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
